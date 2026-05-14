@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Awareness · E-Learning</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0e;
+  --bg-elev: #14141a;
+  --bg-surf: #1c1c25;
+  --border: #2a2a35;
+  --border-bright: #3a3a48;
+  --text: #f4ecde;
+  --text-dim: #a8a092;
+  --text-faint: #6b6457;
+  --accent: #ffb547;
+  --accent-soft: rgba(255, 181, 71, 0.15);
+  --accent-dim: rgba(255, 181, 71, 0.4);
+  --success: #6dd58c;
+  --en: 'JetBrains Mono', monospace;
+  --th: 'IBM Plex Sans Thai', sans-serif;
+  --mix: 'JetBrains Mono', 'IBM Plex Sans Thai', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--mix);
+  min-height: 100vh;
+  line-height: 1.55;
+  background-image: 
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255, 181, 71, 0.10), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(109, 213, 140, 0.04), transparent 60%);
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/></svg>");
+  pointer-events: none;
+  z-index: 1;
+  mix-blend-mode: overlay;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 32px 80px;
+  position: relative;
+  z-index: 2;
+}
+
+/* ── Header ── */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 64px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--en);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.brand-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 16px var(--accent);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.meta {
+  font-family: var(--en);
+  font-size: 11px;
+  color: var(--text-faint);
+  letter-spacing: 0.08em;
+}
+
+/* ── Hero ── */
+.hero { margin-bottom: 64px; }
+
+.hero-label {
+  font-family: var(--en);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 24px;
+}
+
+.hero-title {
+  font-family: var(--en);
+  font-weight: 500;
+  font-size: clamp(40px, 7vw, 88px);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  margin-bottom: 28px;
+  color: var(--text);
+}
+
+.hero-title em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.hero-desc {
+  max-width: 580px;
+  font-family: var(--th);
+  font-size: 16px;
+  color: var(--text-dim);
+  line-height: 1.7;
+}
+
+/* ── Steps ── */
+.steps {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+  padding: 28px 32px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  margin-bottom: 56px;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.step-num {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--bg-surf);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--en);
+  font-size: 14px;
+  color: var(--text-dim);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  flex-shrink: 0;
+}
+
+.step.active .step-num {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+  box-shadow: 0 0 32px var(--accent-soft);
+}
+
+.step.complete .step-num {
+  background: var(--success);
+  color: var(--bg);
+  border-color: var(--success);
+}
+
+.step.complete .step-num span { display: none; }
+.step.complete .step-num::after { content: '✓'; font-size: 16px; font-weight: 700; }
+
+.step-info { display: flex; flex-direction: column; gap: 2px; }
+
+.step-label {
+  font-family: var(--en);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-faint);
+}
+
+.step-name {
+  font-family: var(--th);
+  font-size: 15px;
+  color: var(--text);
+}
+
+.step-divider {
+  height: 1px;
+  width: 80px;
+  background: linear-gradient(90deg, var(--border), var(--border-bright), var(--border));
+  position: relative;
+}
+
+.step-divider::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  width: 0;
+  transition: width 0.8s ease;
+}
+
+.steps.progressed .step-divider::after { width: 100%; }
+
+@media (max-width: 720px) {
+  .steps { grid-template-columns: 1fr; gap: 16px; padding: 20px; }
+  .step-divider { width: 1px; height: 20px; background: linear-gradient(180deg, var(--border), var(--border-bright), var(--border)); margin: 0 auto; }
+}
+
+/* ── Section ── */
+.section { margin-bottom: 48px; }
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-title {
+  font-family: var(--th);
+  font-weight: 500;
+  font-size: 26px;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.section-tag {
+  font-family: var(--en);
+  font-size: 11px;
+  color: var(--text-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  transition: all 0.4s;
+}
+
+.section-tag.unlocked {
+  color: var(--accent);
+  border-color: var(--accent-dim);
+  background: var(--accent-soft);
+}
+
+/* ── Resume banner ── */
+.resume-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  background: linear-gradient(90deg, rgba(255, 181, 71, 0.06), transparent);
+  border: 1px solid var(--accent-dim);
+  border-radius: 12px;
+  margin-bottom: 14px;
+  gap: 16px;
+  flex-wrap: wrap;
+  animation: slideDown 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.resume-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--th);
+  font-size: 14px;
+  color: var(--text-dim);
+}
+
+.resume-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 50%;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.resume-info b {
+  font-family: var(--en);
+  font-weight: 500;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+
+.resume-restart {
+  background: transparent;
+  border: 1px solid var(--border-bright);
+  color: var(--text-dim);
+  padding: 7px 16px;
+  border-radius: 100px;
+  font-family: var(--en);
+  font-size: 10px;
+  font-weight: 500;
+  cursor: pointer;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: all 0.3s;
+}
+
+.resume-restart:hover {
+  color: var(--text);
+  border-color: var(--accent-dim);
+  background: var(--accent-soft);
+}
+
+/* ── Video ── */
+.video-wrapper {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--bg-elev);
+  box-shadow: 0 24px 64px rgba(0,0,0,0.4);
+}
+
+.video-frame {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  background: #000;
+}
+
+.video-frame > div, .video-frame iframe {
+  position: absolute !important;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  border: none;
+}
+
+.video-stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 24px;
+  background: var(--bg-surf);
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.progress-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--th);
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+.time-display {
+  font-family: var(--en);
+  font-size: 11px;
+  color: var(--text-faint);
+  letter-spacing: 0.05em;
+  margin-left: 6px;
+}
+
+.progress-indicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-faint);
+  transition: all 0.3s;
+  flex-shrink: 0;
+}
+
+.progress-indicator.playing {
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+.progress-indicator.done {
+  background: var(--success);
+  box-shadow: 0 0 10px var(--success);
+  animation: none;
+}
+
+.progress-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+  justify-content: flex-end;
+  min-width: 200px;
+}
+
+.progress-bar {
+  width: 220px;
+  max-width: 100%;
+  height: 4px;
+  background: var(--bg);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), #ff8c42);
+  transition: width 0.5s ease;
+  box-shadow: 0 0 12px var(--accent-soft);
+  border-radius: 2px;
+}
+
+.progress-percent {
+  font-family: var(--en);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent);
+  min-width: 44px;
+  text-align: right;
+}
+
+.video-note {
+  font-family: var(--th);
+  font-size: 13px;
+  color: var(--text-faint);
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.video-note::before {
+  content: 'i';
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--text-faint);
+  border-radius: 50%;
+  font-family: var(--en);
+  font-style: italic;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+/* ── Quiz Card ── */
+.quiz-card {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 56px 48px;
+  background: var(--bg-elev);
+  overflow: hidden;
+  transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.quiz-card.locked { opacity: 0.92; }
+
+.quiz-card.unlocked {
+  border-color: var(--accent-dim);
+  box-shadow: 0 0 80px rgba(255, 181, 71, 0.08), 0 24px 64px rgba(0,0,0,0.4);
+}
+
+.quiz-deco {
+  position: absolute;
+  top: -50%;
+  right: -10%;
+  width: 60%;
+  height: 200%;
+  opacity: 0.04;
+  pointer-events: none;
+  background: repeating-linear-gradient(45deg, var(--text) 0, var(--text) 1px, transparent 1px, transparent 18px);
+  transition: all 0.7s;
+}
+
+.quiz-card.unlocked .quiz-deco {
+  background: repeating-linear-gradient(45deg, var(--accent) 0, var(--accent) 1px, transparent 1px, transparent 18px);
+  opacity: 0.08;
+}
+
+.quiz-status {
+  font-family: var(--en);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  background: var(--bg-surf);
+  color: var(--text-dim);
+  transition: all 0.5s;
+}
+
+.quiz-status .th-text {
+  font-family: var(--th);
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-size: 12px;
+}
+
+.quiz-card.unlocked .quiz-status {
+  color: var(--accent);
+  border-color: var(--accent-dim);
+  background: var(--accent-soft);
+}
+
+.lock-icon { font-size: 12px; }
+
+.quiz-title {
+  font-family: var(--en);
+  font-weight: 500;
+  font-size: clamp(32px, 4.5vw, 44px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin-bottom: 18px;
+}
+
+.quiz-title em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.quiz-desc {
+  font-family: var(--th);
+  color: var(--text-dim);
+  margin-bottom: 32px;
+  max-width: 520px;
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+.quiz-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 28px 16px 32px;
+  background: var(--text);
+  color: var(--bg);
+  border: none;
+  border-radius: 100px;
+  font-family: var(--th);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  text-decoration: none;
+  position: relative;
+  z-index: 2;
+}
+
+.quiz-btn.disabled {
+  background: var(--bg-surf);
+  color: var(--text-faint);
+  cursor: not-allowed;
+  border: 1px solid var(--border);
+}
+
+.quiz-btn:not(.disabled):hover {
+  background: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 40px rgba(255, 181, 71, 0.28);
+}
+
+.quiz-btn-arrow {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  transition: all 0.35s;
+}
+
+.quiz-btn:not(.disabled):hover .quiz-btn-arrow {
+  transform: rotate(-45deg);
+  color: var(--accent);
+}
+
+.quiz-btn.disabled .quiz-btn-arrow {
+  background: var(--border);
+  color: var(--text-faint);
+}
+
+/* ── Footer ── */
+.footer {
+  margin-top: 80px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--en);
+  font-size: 11px;
+  color: var(--text-faint);
+  letter-spacing: 0.08em;
+}
+
+.reset-btn {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-faint);
+  font-family: var(--en);
+  font-size: 10px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all 0.3s;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.reset-btn:hover {
+  color: var(--text-dim);
+  border-color: var(--border-bright);
+}
+
+/* ── Toast ── */
+.toast {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%) translateY(120px);
+  background: var(--bg-elev);
+  border: 1px solid var(--success);
+  color: var(--success);
+  padding: 14px 28px;
+  border-radius: 100px;
+  font-family: var(--th);
+  font-weight: 500;
+  font-size: 14px;
+  z-index: 1000;
+  opacity: 0;
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.5), 0 0 40px rgba(109, 213, 140, 0.15);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.toast-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  background: var(--success);
+  color: var(--bg);
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+@media (max-width: 720px) {
+  .container { padding: 32px 20px 60px; }
+  .header { margin-bottom: 48px; }
+  .hero { margin-bottom: 48px; }
+  .quiz-card { padding: 36px 24px; }
+  .progress-bar { width: 140px; }
+  .progress-bar-wrap { min-width: 0; }
+  .section-title { font-size: 22px; }
+  .video-stats { padding: 16px; }
+  .resume-banner { padding: 12px 16px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header class="header">
+    <div class="brand">
+      <div class="brand-dot"></div>
+      <span>E-Learning Module</span>
+    </div>
+    <div class="meta" id="dateMeta">CLASS · AI-001</div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-label">— Course 01 / Foundations</div>
+    <h1 class="hero-title">AI <em>Awareness</em></h1>
+    <p class="hero-desc">เรียนรู้พื้นฐานของปัญญาประดิษฐ์ ทำความเข้าใจประโยชน์ ข้อจำกัด และวิธีการนำ AI มาใช้งานอย่างมีความรับผิดชอบในชีวิตและการทำงาน ผ่านวิดีโอประกอบและแบบประเมินความเข้าใจ</p>
+  </section>
+
+  <div class="steps" id="steps">
+    <div class="step active" id="step1">
+      <div class="step-num"><span>1</span></div>
+      <div class="step-info">
+        <div class="step-label">Stage 01</div>
+        <div class="step-name">ดูวิดีโอบทเรียนให้จบ</div>
+      </div>
+    </div>
+    <div class="step-divider"></div>
+    <div class="step" id="step2">
+      <div class="step-num"><span>2</span></div>
+      <div class="step-info">
+        <div class="step-label">Stage 02</div>
+        <div class="step-name">ทำแบบทดสอบประเมินผล</div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="section-head">
+      <h2 class="section-title">วิดีโอบทเรียน</h2>
+      <span class="section-tag" id="videoTag">REQUIRED</span>
+    </div>
+
+    <div class="resume-banner" id="resumeBanner" style="display: none;">
+      <div class="resume-info">
+        <span class="resume-icon">↻</span>
+        <span>ดูต่อจากนาที <b id="resumeTime">0:00</b> · ดูล่าสุดถึงตำแหน่งนี้</span>
+      </div>
+      <button class="resume-restart" id="restartBtn">เริ่มจากต้น</button>
+    </div>
+
+    <div class="video-wrapper">
+      <div class="video-frame">
+        <div id="player"></div>
+      </div>
+      <div class="video-stats">
+        <div class="progress-info">
+          <span class="progress-indicator" id="indicator"></span>
+          <span id="progressLabel">กำลังโหลดวิดีโอ...</span>
+          <span class="time-display" id="timeDisplay"></span>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="progress-percent" id="progressPercent">0%</div>
+        </div>
+      </div>
+    </div>
+    <p class="video-note">ระบบจะตรวจสอบเวลาที่รับชมจริง การข้ามไปด้านหน้าจะไม่นับเป็นความคืบหน้า · ตำแหน่งและเวลาที่ดูจะถูกบันทึกอัตโนมัติ</p>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2 class="section-title">แบบทดสอบ</h2>
+      <span class="section-tag" id="quizTag">LOCKED</span>
+    </div>
+    <div class="quiz-card locked" id="quizCard">
+      <div class="quiz-deco"></div>
+      <div class="quiz-status" id="quizStatus">
+        <span class="lock-icon">🔒</span>
+        <span class="th-text">ดูวิดีโอให้จบก่อนเพื่อปลดล็อก</span>
+      </div>
+      <h3 class="quiz-title">AI Awareness <em>Assessment</em></h3>
+      <p class="quiz-desc">แบบประเมินความเข้าใจหลังจากเรียนจบบทเรียน ใช้เวลาประมาณ 5–10 นาที กรุณาตอบคำถามตามความเข้าใจของคุณให้ครบถ้วน</p>
+      <a href="#" class="quiz-btn disabled" id="quizBtn" aria-disabled="true">
+        <span id="btnLabel">รอปลดล็อก</span>
+        <span class="quiz-btn-arrow">→</span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>AI AWARENESS · E-LEARNING © 2026</span>
+    <button class="reset-btn" id="resetBtn" title="ล้างความคืบหน้าและเริ่มใหม่">RESET PROGRESS</button>
+  </footer>
+
+</div>
+
+<div class="toast" id="toast">
+  <span class="toast-check">✓</span>
+  <span>ปลดล็อกแบบทดสอบเรียบร้อยแล้ว</span>
+</div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+  const VIDEO_ID = 'mr224p25jCg';
+  const QUIZ_URL = 'https://forms.gle/QsFkRaTaNLJ7vND29';
+
+  // ── localStorage keys ──
+  const K_DONE = 'ai-awareness-completed-v1';
+  const K_WATCHED = 'ai-awareness-watched-seconds-v1';  // เวลาที่ดูจริงสะสม
+  const K_POSITION = 'ai-awareness-position-v1';        // ตำแหน่งล่าสุดในวิดีโอ
+
+  const COMPLETE_THRESHOLD = 0.92;
+  const MIN_RESUME_SEC = 5;
+  const MAX_RESUME_RATIO = 0.97;
+
+  let player = null;
+  let watchedSeconds = parseFloat(localStorage.getItem(K_WATCHED) || '0');
+  let savedPosition = parseFloat(localStorage.getItem(K_POSITION) || '0');
+  let lastTick = 0;
+  let pollInterval = null;
+  let unlocked = false;
+
+  // ── วันที่บน header ──
+  const today = new Date().toISOString().slice(0, 10);
+  document.getElementById('dateMeta').textContent = `CLASS · AI-001 · ${today}`;
+
+  // ── Helpers ──
+  function formatTime(s) {
+    s = Math.max(0, Math.floor(s));
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const sec = s % 60;
+    if (h > 0) return `${h}:${m.toString().padStart(2,'0')}:${sec.toString().padStart(2,'0')}`;
+    return `${m}:${sec.toString().padStart(2,'0')}`;
+  }
+
+  function updateProgressUI(ratio) {
+    const pct = Math.round(ratio * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressPercent').textContent = pct + '%';
+  }
+
+  function updateTimeDisplay() {
+    if (!player || typeof player.getCurrentTime !== 'function') return;
+    const cur = player.getCurrentTime();
+    const dur = player.getDuration() || 0;
+    if (dur > 0) {
+      document.getElementById('timeDisplay').textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
+    }
+  }
+
+  // ── YouTube API ──
+  function onYouTubeIframeAPIReady() {
+    player = new YT.Player('player', {
+      videoId: VIDEO_ID,
+      playerVars: { 'rel': 0, 'modestbranding': 1, 'playsinline': 1 },
+      events: {
+        'onReady': onPlayerReady,
+        'onStateChange': onPlayerStateChange,
+        'onError': onPlayerError
+      }
+    });
+  }
+
+  function onPlayerReady() {
+    const duration = player.getDuration();
+    const indicator = document.getElementById('indicator');
+    const label = document.getElementById('progressLabel');
+
+    // ถ้าทำเสร็จแล้ว
+    if (localStorage.getItem(K_DONE) === 'true') {
+      unlockQuiz(false);
+      updateProgressUI(1);
+      indicator.classList.add('done');
+      label.textContent = 'ดูวิดีโอจบแล้ว';
+      updateTimeDisplay();
+      return;
+    }
+
+    // ── Resume: เลื่อนไปยังตำแหน่งที่ดูค้างไว้ ──
+    if (
+      savedPosition >= MIN_RESUME_SEC &&
+      duration > 0 &&
+      savedPosition < duration * MAX_RESUME_RATIO
+    ) {
+      player.seekTo(savedPosition, true);
+      lastTick = savedPosition;
+
+      document.getElementById('resumeTime').textContent = formatTime(savedPosition);
+      document.getElementById('resumeBanner').style.display = 'flex';
+
+      label.textContent = 'พร้อมดูต่อ · กดเล่นเพื่อเริ่ม';
+    } else {
+      label.textContent = 'พร้อมรับชม · กดเล่นเพื่อเริ่ม';
+    }
+
+    if (duration > 0 && watchedSeconds > 0) {
+      updateProgressUI(Math.min(watchedSeconds / duration, 1));
+    }
+    updateTimeDisplay();
+  }
+
+  function onPlayerStateChange(e) {
+    const indicator = document.getElementById('indicator');
+    const label = document.getElementById('progressLabel');
+
+    if (e.data === YT.PlayerState.PLAYING) {
+      indicator.classList.remove('done');
+      indicator.classList.add('playing');
+      label.textContent = 'กำลังเล่น';
+      lastTick = player.getCurrentTime();
+      hideResumeBanner();
+      startPolling();
+    } else if (e.data === YT.PlayerState.PAUSED) {
+      indicator.classList.remove('playing');
+      label.textContent = 'หยุดชั่วคราว';
+      savePosition();
+      stopPolling();
+    } else if (e.data === YT.PlayerState.ENDED) {
+      indicator.classList.remove('playing');
+      indicator.classList.add('done');
+      label.textContent = 'ดูวิดีโอจบแล้ว';
+      const d = player.getDuration();
+      if (d > 0) watchedSeconds = Math.max(watchedSeconds, d);
+      localStorage.setItem(K_WATCHED, watchedSeconds.toFixed(1));
+      localStorage.setItem(K_POSITION, '0');
+      updateProgressUI(1);
+      updateTimeDisplay();
+      unlockQuiz(true);
+      stopPolling();
+    } else if (e.data === YT.PlayerState.BUFFERING) {
+      label.textContent = 'กำลังบัฟเฟอร์...';
+    }
+  }
+
+  function onPlayerError(e) {
+    document.getElementById('progressLabel').textContent = 'เกิดข้อผิดพลาดในการโหลดวิดีโอ';
+    console.warn('YouTube player error:', e.data);
+  }
+
+  function hideResumeBanner() {
+    const banner = document.getElementById('resumeBanner');
+    if (banner.style.display !== 'none') {
+      banner.style.opacity = '0';
+      banner.style.transition = 'opacity 0.4s';
+      setTimeout(() => { banner.style.display = 'none'; }, 400);
+    }
+  }
+
+  function savePosition() {
+    if (!player || typeof player.getCurrentTime !== 'function') return;
+    const cur = player.getCurrentTime();
+    if (cur > 0) localStorage.setItem(K_POSITION, cur.toFixed(1));
+  }
+
+  function startPolling() {
+    stopPolling();
+    pollInterval = setInterval(tick, 500);
+  }
+
+  function stopPolling() {
+    if (pollInterval) clearInterval(pollInterval);
+    pollInterval = null;
+  }
+
+  function tick() {
+    if (!player || typeof player.getCurrentTime !== 'function') return;
+    if (player.getPlayerState() !== YT.PlayerState.PLAYING) return;
+
+    const now = player.getCurrentTime();
+    const duration = player.getDuration() || 0;
+    if (duration <= 0) return;
+
+    const delta = now - lastTick;
+    if (delta > 0 && delta < 1.5) {
+      watchedSeconds += delta;
+    }
+    lastTick = now;
+
+    const ratio = Math.min(watchedSeconds / duration, 1);
+    updateProgressUI(ratio);
+    updateTimeDisplay();
+
+    // บันทึก watched + ตำแหน่งทุกๆ ~2 วินาที
+    if (Math.floor(now * 2) % 4 === 0) {
+      localStorage.setItem(K_WATCHED, watchedSeconds.toFixed(1));
+      localStorage.setItem(K_POSITION, now.toFixed(1));
+    }
+
+    if (ratio >= COMPLETE_THRESHOLD && !unlocked) {
+      unlockQuiz(true);
+    }
+  }
+
+  function unlockQuiz(showToast) {
+    if (unlocked) return;
+    unlocked = true;
+    localStorage.setItem(K_DONE, 'true');
+
+    document.getElementById('quizCard').classList.remove('locked');
+    document.getElementById('quizCard').classList.add('unlocked');
+
+    const btn = document.getElementById('quizBtn');
+    btn.classList.remove('disabled');
+    btn.removeAttribute('aria-disabled');
+    btn.href = QUIZ_URL;
+    btn.target = '_blank';
+    btn.rel = 'noopener noreferrer';
+
+    document.getElementById('quizStatus').innerHTML =
+      '<span class="lock-icon">✓</span><span class="th-text">พร้อมทำแบบทดสอบ</span>';
+    document.getElementById('btnLabel').textContent = 'เริ่มทำแบบทดสอบ';
+    document.getElementById('quizTag').textContent = 'UNLOCKED';
+    document.getElementById('quizTag').classList.add('unlocked');
+
+    document.getElementById('step1').classList.remove('active');
+    document.getElementById('step1').classList.add('complete');
+    document.getElementById('step2').classList.add('active');
+    document.getElementById('steps').classList.add('progressed');
+
+    if (showToast) {
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 4000);
+      setTimeout(() => {
+        document.getElementById('quizCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 800);
+    }
+  }
+
+  // ── เริ่มจากต้น (กดในแบนเนอร์ resume) ──
+  document.getElementById('restartBtn').addEventListener('click', () => {
+    if (player && typeof player.seekTo === 'function') {
+      player.seekTo(0, true);
+      lastTick = 0;
+      localStorage.setItem(K_POSITION, '0');
+    }
+    hideResumeBanner();
+  });
+
+  // ── Reset ทั้งหมด ──
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    if (confirm('ต้องการล้างความคืบหน้าทั้งหมดและเริ่มต้นใหม่หรือไม่?')) {
+      localStorage.removeItem(K_DONE);
+      localStorage.removeItem(K_WATCHED);
+      localStorage.removeItem(K_POSITION);
+      location.reload();
+    }
+  });
+
+  // ── กันการคลิกปุ่มขณะ disabled ──
+  document.getElementById('quizBtn').addEventListener('click', (e) => {
+    if (document.getElementById('quizBtn').classList.contains('disabled')) {
+      e.preventDefault();
+    }
+  });
+
+  // ── บันทึกตำแหน่งเมื่อปิดหน้า / สลับแท็บ ──
+  window.addEventListener('beforeunload', savePosition);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') savePosition();
+  });
+</script>
+
+</body>
+</html>
